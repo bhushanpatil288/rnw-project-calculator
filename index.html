@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- bootstrap css-->
+    <link rel="stylesheet" href="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <!-- swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <!-- main css  -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body class="bg-dark text-white">
+    <header>
+        <h1 class="text-center">Hello Welcome to Calculator program</h1>
+    </header>
+    <main>
+        <div class="container">
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <!-- calculator 1 -->
+                    <div class="swiper-slide">
+                        <div class="calculator calc-1 mt-4 p-5 d-flex border justify-content-center">
+                            <div class="p-4 rounded-4 bg-black">
+                                <input type="text" class="screen text-end fs-4 w-100 p-5 rounded-4">
+                                <div class="buttons p-3 d-flex flex-column gap-3">
+                                    <div class="row-1 d-flex gap-2">
+                                        <button>7</button>
+                                        <button>8</button>
+                                        <button>9</button>
+                                        <button class="operation">/</button>
+                                    </div>
+                                    <div class="row-2 d-flex gap-2">
+                                        <button>4</button>
+                                        <button>5</button>
+                                        <button>6</button>
+                                        <button class="operation">*</button>
+                                    </div>
+                                    <div class="row-3 d-flex gap-2">
+                                        <button>1</button>
+                                        <button>2</button>
+                                        <button>3</button>
+                                        <button class="operation">-</button>
+                                    </div>
+                                    <div class="row-4 d-flex gap-2">
+                                        <button>0</button>
+                                        <button>.</button>
+                                        <button class="operation">+</button>
+                                        <button class="bg-success text-white">=</button>
+                                    </div>
+                                    <div class="row-5">
+                                        <button class="bg-danger text-white">C</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">Slide 2</div>
+                    <div class="swiper-slide">Slide 3</div>
+                    ...
+                </div>
+                <!-- If we need pagination -->
+                <div class="swiper-pagination"></div>
+
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+
+                <div class="swiper-scrollbar"></div>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+
+    <!-- bootstrap js -->
+    <script src="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- swiper -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <!-- main js -->
+    <script src="./assets/js/script.js"></script>
+    <script>
+        const swiper = new Swiper('.swiper', {
+            // Optional parameters
+            direction: 'horizontal',
+            loop: true,
+
+            // If we need pagination
+            pagination: {
+                el: '.swiper-pagination',
+            },
+
+            // Navigation arrows
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+
+            // And if we need scrollbar
+            scrollbar: {
+                el: '.swiper-scrollbar',
+            },
+        });
+
+        document.addEventListener("DOMContentLoaded", ()=>{
+            // main logic
+            const buttons = document.querySelector('.buttons');
+            const screen = document.querySelector('.screen');
+
+            buttons.addEventListener('click', function(e){
+                console.log("clicked");
+                if(e.target.tagName === 'BUTTON'){
+                    const value = e.target.textContent;
+
+                    if (value === '='){
+                        screen.value = eval(screen.value);
+                    } else if (value === 'C'){
+                        screen.value = '';
+                    } else {
+                        screen.value += value;
+                    }
+                }
+            })
+        })
+    </script>
+</body>
+
+</html>
