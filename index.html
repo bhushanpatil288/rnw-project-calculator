@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
-<body class="bg-dark text-white">
+<body class="text-white">
     <header>
         <h1 class="text-center">Hello Welcome to Calculator program</h1>
     </header>
@@ -24,8 +24,8 @@
                     <!-- calculator 1 -->
                     <div class="swiper-slide">
                         <div class="calculator calc-1 mt-4 p-5 d-flex border justify-content-center">
-                            <div class="p-4 rounded-4 bg-black">
-                                <input type="text" class="screen text-end fs-4 w-100 p-5 rounded-4">
+                            <div class="p-4 rounded-4 bg-black calc-border">
+                                <input type="text" class="screen text-end text-black fs-4 w-100 p-5 rounded-4">
                                 <div class="buttons p-3 d-flex flex-column gap-3">
                                     <div class="row-1 d-flex gap-2">
                                         <button>7</button>
@@ -103,22 +103,45 @@
             },
         });
 
-        document.addEventListener("DOMContentLoaded", ()=>{
+
+
+        document.addEventListener("DOMContentLoaded", () => {
             // main logic
             const buttons = document.querySelector('.buttons');
             const screen = document.querySelector('.screen');
 
-            buttons.addEventListener('click', function(e){
-                console.log("clicked");
-                if(e.target.tagName === 'BUTTON'){
+            // focus will be always on screen so user can also use keybord keys
+            screen.focus();
+            document.querySelector("body").addEventListener("click", ()=>{
+                screen.focus();
+            })
+
+            // if user pressed enter instead :)
+            document.addEventListener("keydown", (e) => {
+                if (e.key === 'Enter') {
+                    screen.value = eval(screen.value);
+                }
+            })
+            // clears screen on clicking del key
+            document.addEventListener("keydown", (e) => {
+                if (e.key === 'Delete') {
+                    screen.value = '';
+                }
+            })
+            
+            buttons.addEventListener('click', function (e) {
+                if (e.target.tagName === 'BUTTON') {
                     const value = e.target.textContent;
 
-                    if (value === '='){
+                    if (value === '=') {
                         screen.value = eval(screen.value);
-                    } else if (value === 'C'){
+                        screen.focus();
+                    } else if (value === 'C') {
                         screen.value = '';
+                        screen.focus();
                     } else {
                         screen.value += value;
+                        screen.focus();
                     }
                 }
             })

@@ -1,6 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single+Ink:wght@100..900&display=swap');
+
+body{
+    background-image: url(../img/natural-wooden-background.jpg) !important;
+}
+
+.calc-border{
+    border-right: 10px solid rgb(117, 117, 117);
+    border-bottom: 10px solid rgb(95, 95, 95);
+    transition: all 0.2s linear;
+}
+
+.calc-border:hover{
+    box-shadow: 10px 10px 10px 10px rgba(0, 0, 0, 0.301);
+}
+
 .buttons button{
     width: 100px;
     height: 100px;
     border-radius: 10px 20px 10px 20px;
     gap: 20px;
+}
+
+.screen{
+    font-family: "Bitcount Prop Single Ink", system-ui;
+    background-color: rgb(192, 192, 192);
+    font-size: 30px !important;
+}
+
+.screen:focus{
+    outline: none;
 }
